@@ -1,0 +1,869 @@
+/* Primary navigation — three sections, deliberately more prominent
+   than the secondary tab row below (reuses the same gold gradient as
+   the app's primary action buttons, e.g. "Load mock data"), so the
+   two levels read as a clear hierarchy rather than two rows of the
+   same kind of control. */
+.nav-groups {
+  display: flex;
+  gap: 0.4rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.nav-group {
+  flex: 1;
+  padding: 0.6rem 0.5rem;
+  border-radius: 0.6rem;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.nav-group:hover {
+  color: var(--text);
+  box-shadow: none;
+}
+
+.nav-group:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nav-group-active {
+  background: var(--button-bg);
+  border-color: var(--button-border);
+  color: #fff6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* At ~320px, "My Habits" (the longest label) would otherwise wrap onto
+   a second line while the other two buttons stay single-line, making
+   the row uneven. Shrinking font/padding keeps all three on one line
+   without changing the layout itself (still three equal-width buttons). */
+@media (max-width: 360px) {
+  .nav-group {
+    padding: 0.55rem 0.3rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .stat-tab {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  /* A wider, more visible fade at narrow widths, so "there's more to
+     scroll to" reads clearly even when a tab is cut off mid-word —
+     the scroll itself was already there, this just makes it obvious. */
+  .stat-tabs-fade {
+    width: 2rem;
+  }
+
+  .stat-tabs-fade-left {
+    background: linear-gradient(to right, var(--card-bg), rgba(21, 19, 16, 0) 90%);
+  }
+
+  .stat-tabs-fade-right {
+    background: linear-gradient(to left, var(--card-bg), rgba(21, 19, 16, 0) 90%);
+  }
+}
+
+.stat-tabs-wrap {
+  position: relative;
+  margin: 1rem 0 1.5rem;
+}
+
+.stat-tabs {
+  display: flex;
+  gap: 0.5rem;
+  padding-bottom: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.stat-tabs-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0.25rem;
+  width: 2.5rem;
+  pointer-events: none;
+}
+
+.stat-tabs-fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--card-bg), transparent);
+}
+
+.stat-tabs-fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--card-bg), transparent);
+}
+
+.stat-tab {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.stat-tab:hover {
+  color: var(--text);
+  box-shadow: none;
+}
+
+.stat-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.stat-tab-active {
+  border-color: rgba(240, 162, 76, 0.5);
+  background: rgba(240, 162, 76, 0.1);
+  color: var(--text);
+}
+
+.stat-block {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.stat-block h3 {
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.word-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: baseline;
+  line-height: 1.6;
+}
+
+.word-cloud-word {
+  line-height: 1;
+}
+
+.stat-analysis {
+  margin: 0.75rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.stat-analysis strong {
+  color: var(--text);
+}
+
+.habit-insights-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.habit-insights-list li {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: rgba(240, 162, 76, 0.04);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.chart-type-toggle {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin: 0 0 0.75rem;
+}
+
+.chart-type-option {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.chart-type-option:hover {
+  color: var(--text);
+  box-shadow: none;
+}
+
+.chart-type-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chart-type-option-active {
+  border-color: rgba(240, 162, 76, 0.5);
+  background: rgba(240, 162, 76, 0.1);
+  color: var(--text);
+}
+
+.timeline-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.timeline-controls .chart-type-toggle {
+  margin: 0;
+}
+
+.timeline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.timeline-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.timeline-legend-chip:hover {
+  color: var(--text);
+  box-shadow: none;
+}
+
+.timeline-legend-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.timeline-legend-chip-active {
+  border-color: rgba(240, 162, 76, 0.5);
+  background: rgba(240, 162, 76, 0.1);
+  color: var(--text);
+}
+
+.timeline-legend-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.stat-questions {
+  margin-top: 0.75rem;
+}
+
+.stat-questions-label {
+  margin: 0 0 0.5rem;
+  color: var(--subtle);
+  font-size: 0.8rem;
+}
+
+.stat-question-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stat-question-chip {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.stat-question-chip:hover {
+  color: var(--text);
+  box-shadow: none;
+}
+
+.stat-question-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.stat-question-chip-active {
+  border-color: rgba(240, 162, 76, 0.5);
+  background: rgba(240, 162, 76, 0.1);
+  color: var(--text);
+}
+
+.stat-question-answer {
+  margin: 0.6rem 0 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(240, 162, 76, 0.06);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.category-drilldown {
+  margin: 0.75rem 0 0;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: rgba(240, 162, 76, 0.04);
+}
+
+.category-drilldown-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.category-drilldown-header p {
+  margin: 0 0 0.6rem;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.category-drilldown-close {
+  flex-shrink: 0;
+  padding: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  line-height: 1;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: none;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.category-drilldown-close:hover {
+  color: var(--text);
+  box-shadow: none;
+}
+
+.category-drilldown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 16rem;
+  overflow-y: auto;
+}
+
+.category-drilldown-list li {
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--card-border);
+}
+
+.category-drilldown-list li:first-child {
+  border-top: none;
+}
+
+.category-drilldown-title {
+  color: var(--text);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.category-drilldown-badge {
+  margin-left: 0.4rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.category-drilldown-meta {
+  margin-top: 0.1rem;
+  color: var(--subtle);
+  font-size: 0.78rem;
+}
+
+.category-drilldown-more {
+  margin: 0.5rem 0 0;
+  color: var(--subtle);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* Recharts puts a tabindex on an internal SVG group (for keyboard
+   accessibility to the active point/tooltip), which makes browsers
+   draw their default focus ring on an ordinary click too — visually,
+   that reads as "the whole chart got highlighted" rather than "I
+   grabbed the brush handle". Keep the outline for real keyboard
+   focus, drop it for a mouse click. */
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+.recharts-wrapper *:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chart-hint {
+  margin: 0.5rem 0 0;
+  color: var(--subtle);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.recommend-group {
+  margin-top: 1rem;
+}
+
+.recommend-group:first-of-type {
+  margin-top: 0;
+}
+
+.recommend-category {
+  margin: 0 0 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.recommend-category strong {
+  color: var(--text);
+}
+
+.recommend-evidence {
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.recommend-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.recommend-chip {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: rgba(240, 162, 76, 0.08);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.recommend-chip-link {
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.recommend-chip-link::after {
+  content: ' \2197';
+  font-size: 0.75em;
+}
+
+.recommend-chip-link:hover,
+.recommend-chip-link:focus-visible {
+  text-decoration: underline;
+  border-color: var(--accent);
+}
+
+.calendar-wrap {
+  display: flex;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.calendar-weekday-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex-shrink: 0;
+  padding-top: 1.1rem; /* lines up with the month-label row above the day grid */
+}
+
+.calendar-weekday-label {
+  height: 11px;
+  line-height: 11px;
+  color: var(--subtle);
+  font-size: 0.6rem;
+}
+
+.calendar-scroll {
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.calendar-week-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.calendar-month-label {
+  height: 1.1rem;
+  color: var(--subtle);
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
+.calendar-week {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.calendar-day {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+
+.calendar-day-level-pad {
+  background: transparent;
+}
+
+.calendar-day-level-0 {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.calendar-day-level-1 {
+  background: rgba(240, 162, 76, 0.25);
+  cursor: pointer;
+}
+
+.calendar-day-level-2 {
+  background: rgba(240, 162, 76, 0.5);
+  cursor: pointer;
+}
+
+.calendar-day-level-3 {
+  background: rgba(240, 162, 76, 0.75);
+  cursor: pointer;
+}
+
+.calendar-day-level-4 {
+  background: var(--gold);
+  cursor: pointer;
+}
+
+.calendar-day-level-0:focus-visible,
+.calendar-day-level-1:focus-visible,
+.calendar-day-level-2:focus-visible,
+.calendar-day-level-3:focus-visible,
+.calendar-day-level-4:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.calendar-tooltip {
+  position: fixed;
+  z-index: 20;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+  background: #1d1510;
+  border: 1px solid rgba(240, 162, 76, 0.4);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.intensity-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+}
+
+.intensity-legend-label {
+  color: var(--subtle);
+  font-size: 0.7rem;
+}
+
+.intensity-legend-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+
+.heatmap-wrap {
+  display: flex;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.heatmap-weekday-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.heatmap-weekday-label-spacer {
+  height: 0.9rem;
+}
+
+.heatmap-weekday-label {
+  height: 16px;
+  line-height: 16px;
+  color: var(--subtle);
+  font-size: 0.7rem;
+}
+
+.heatmap-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.heatmap-hour-header {
+  display: flex;
+  gap: 3px;
+  height: 0.9rem;
+}
+
+.heatmap-hour-label {
+  width: 18px;
+  flex-shrink: 0;
+  color: var(--subtle);
+  font-size: 0.6rem;
+  white-space: nowrap;
+}
+
+.heatmap-row {
+  display: flex;
+  gap: 3px;
+}
+
+.heatmap-cell {
+  width: 18px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.heatmap-cell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Interest Universe — which of .universe-packed / .universe-stacked-wrap
+   actually renders is decided here, by a plain media query, not in JS —
+   so it reacts correctly to a resize no matter when that resize
+   happens relative to the component mounting. Desktop-first, matching
+   this file's existing breakpoint convention (@media max-width:360px
+   above): the packed canvas is the default, and narrower viewports get
+   a grid of planetary cards instead — a genuinely different
+   arrangement, not a shrunk-down version of the same one. */
+.universe-wrap {
+  margin: 1.5rem 0 0.5rem;
+}
+
+.universe-packed {
+  position: relative;
+  margin: 0 auto;
+  max-width: 100%;
+  border-radius: 1rem;
+}
+
+.universe-stacked-wrap {
+  display: none;
+  position: relative;
+  padding: 1rem;
+  border-radius: 1rem;
+}
+
+.universe-stacked {
+  position: relative;
+  display: grid;
+  /* minmax(0, 1fr), not plain 1fr: a bare `1fr` track's minimum size
+     defaults to its content's min-content width, which can grow the
+     track (and the whole grid) past its container instead of letting
+     the content shrink to fit — confirmed live at 320px, where it
+     pushed the grid 9px past the viewport before this fix. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  .universe-packed {
+    display: none;
+  }
+
+  .universe-stacked-wrap {
+    display: block;
+  }
+}
+
+/* A decorative starfield — atmospheric, but never load-bearing for
+   reading the data, so stars still stay well clear of where labels
+   sit. Varied size/opacity per dot (not identical copies) reads less
+   like a repeating pattern and more like an actual sky. Shared by both
+   layouts, so the mobile view gets the same atmosphere as desktop
+   rather than losing it entirely. */
+.universe-backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  background-color: rgba(20, 16, 10, 0.4);
+  background-image:
+    radial-gradient(2px 2px at 10% 18%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 22% 68%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(2.5px 2.5px at 35% 32%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 48% 80%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(2px 2px at 60% 15%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 72% 55%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(2.5px 2.5px at 85% 25%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 90% 75%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(2px 2px at 15% 90%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 55% 45%, rgba(255, 255, 255, 0.4), transparent);
+  pointer-events: none;
+}
+
+/* The planetary look is one shared recipe (a soft highlight near one
+   edge, a darker shadow near the opposite edge, over whatever flat
+   color JS set via backgroundColor) applied to both the packed canvas's
+   bubbles and the mobile grid's planet icons, so switching layouts at
+   the breakpoint never changes how a category's own planet looks. */
+.universe-bubble,
+.universe-card-planet {
+  background-image:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.5), transparent 52%),
+    radial-gradient(circle at 72% 78%, rgba(0, 0, 0, 0.4), transparent 60%);
+}
+
+.universe-bubble {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 0 16px rgba(240, 162, 76, 0.18);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.universe-bubble:hover,
+.universe-bubble:focus-visible {
+  transform: scale(1.06);
+  box-shadow: 0 0 24px rgba(240, 162, 76, 0.4);
+  outline: none;
+}
+
+.universe-bubble:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.universe-bubble-selected {
+  box-shadow: 0 0 0 3px var(--text), 0 0 24px rgba(240, 162, 76, 0.4);
+}
+
+.universe-bubble-label {
+  max-width: calc(100% - 10px);
+  padding: 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #1a1206;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* A compact "planetary card" per category — a planet icon above its
+   label, rather than a plain list row — so the mobile grid still reads
+   as a cluster of planets to explore, not a settings list. The card
+   itself (not just the small planet icon) is the full tap target. */
+.universe-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.9rem 0.5rem;
+  border-radius: 0.8rem;
+  background: rgba(240, 162, 76, 0.05);
+  border: 1px solid var(--card-border);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.universe-card:hover,
+.universe-card:focus-visible {
+  background: rgba(240, 162, 76, 0.1);
+  outline: none;
+}
+
+.universe-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.universe-card-selected {
+  background: rgba(240, 162, 76, 0.16);
+  border-color: var(--accent);
+}
+
+.universe-card-planet {
+  flex-shrink: 0;
+  min-width: 36px;
+  min-height: 36px;
+  /* A hard cap, independent of whatever MAX_BUBBLE_RADIUS happens to be
+     — confirmed live that an uncapped planet at the top of the radius
+     range could overlap its neighboring card in a 2-column grid at
+     320px; this guarantees it can't, regardless of future size tuning. */
+  max-width: 90px;
+  max-height: 90px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(240, 162, 76, 0.2);
+}
+
+.universe-card-label {
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.universe-card-count {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .universe-bubble,
+  .universe-card {
+    transition: none;
+  }
+}

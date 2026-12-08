@@ -1,0 +1,164 @@
+.wrapped-card {
+  padding: 2.5rem 1.75rem;
+  border-radius: 1rem;
+  border: 1px solid var(--card-border);
+  text-align: center;
+  overflow: hidden;
+  /* Each card gets its own subtle accent wash (same two theme colors
+     throughout, just swapped which corner they lean toward) so the
+     three feel like distinct "slides" in a story rather than one
+     container with its text swapped out. */
+  background: var(--bg);
+}
+
+.wrapped-card-0 {
+  background: radial-gradient(circle at 30% 20%, rgba(240, 162, 76, 0.16), var(--bg) 70%);
+}
+
+.wrapped-card-1 {
+  background: radial-gradient(circle at 70% 20%, rgba(201, 162, 39, 0.16), var(--bg) 70%);
+}
+
+.wrapped-card-2 {
+  background: radial-gradient(circle at 50% 80%, rgba(240, 162, 76, 0.14), var(--bg) 70%);
+}
+
+.wrapped-card h3 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+.wrapped-card p {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* A plain CSS keyframe, restarted by the key-forced remount in the
+   component — no animation library. Direction decides which side the
+   card enters from, so Back and Next read as actually going somewhere,
+   not just swapping text in place. */
+@keyframes wrapped-card-enter-next {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes wrapped-card-enter-back {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.wrapped-card-in-next {
+  animation: wrapped-card-enter-next 0.25s ease-out;
+}
+
+.wrapped-card-in-back {
+  animation: wrapped-card-enter-back 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapped-card-in-next,
+  .wrapped-card-in-back {
+    animation: none;
+  }
+}
+
+.wrapped-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.2rem;
+  margin-top: 1rem;
+}
+
+/* A real <button> now (it's a jump-to-card control, not decoration),
+   sized for an actual touch target (20px) with the visible dot drawn
+   smaller via content-box padding, rather than making the whole
+   7px dot itself the only tappable area. */
+.wrapped-dot {
+  width: 20px;
+  height: 20px;
+  padding: 6.5px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--card-border);
+  background-clip: content-box;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.wrapped-dot:hover {
+  background-color: var(--text-secondary);
+  background-clip: content-box;
+}
+
+.wrapped-dot-active,
+.wrapped-dot-active:hover {
+  background-color: var(--accent);
+}
+
+.wrapped-dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.wrapped-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.wrapped-counter {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Keeps "Back [ 1 of 3 ] Next" on one line down to a 320px-wide phone
+   instead of the counter wrapping onto two lines. */
+@media (max-width: 360px) {
+  .wrapped-controls {
+    gap: 0.5rem;
+  }
+
+  .wrapped-controls button {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .wrapped-counter {
+    font-size: 0.78rem;
+  }
+}
+
+.wrapped-download-row {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.wrapped-download-button {
+  font-size: 0.9rem;
+  padding: 0.55rem 1.2rem;
+}
+
+.wrapped-download-row .error {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,20 @@
+.search-input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--card-border);
+  border-radius: 0.6rem;
+  box-sizing: border-box;
+}
+
+.search-input::placeholder {
+  color: var(--subtle);
+}
+
+.search-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
